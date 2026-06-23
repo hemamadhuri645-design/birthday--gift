@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Best Friend!</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+}
+
+.container{
+    width:90%;
+    max-width:600px;
+    padding:30px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border-radius:25px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.3);
+    animation:fadeIn 1.5s ease;
+    z-index:10;
+}
+
+h1{
+    font-size:2.5rem;
+    margin-bottom:15px;
+    animation:bounce 2s infinite;
+}
+
+.friend{
+    color:#ffd700;
+}
+
+p{
+    font-size:1.1rem;
+    line-height:1.8;
+    margin:15px 0;
+}
+
+.btn{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:50px;
+    background:#ffd700;
+    color:#111;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:1rem;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+@media(max-width:600px){
+    h1{
+        font-size:2rem;
+    }
+
+    p{
+        font-size:1rem;
+    }
+
+    .container{
+        padding:22px;
+    }
+}
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+    <h1>🎉 Happy Birthday <span class="friend">Best Friend!</span> 🎂</h1>
+
+    <p>
+        Wishing you an amazing birthday filled with happiness,
+        success, laughter, and unforgettable memories.
+    </p>
+
+    <p>
+        Thank you for being such an incredible friend, always
+        standing by my side through every challenge and every victory.
+    </p>
+
+    <p>
+        May this year bring you endless opportunities,
+        good health, and all the success you deserve.
+        Stay awesome, brother! 💙
+    </p>
+
+    <button class="btn" onclick="celebrate()">
+        🎊 Celebrate!
+    </button>
+</div>
+
+<script>
+// Confetti Animation
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function createConfetti() {
+    for(let i=0;i<150;i++){
+        particles.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height - canvas.height,
+            size: Math.random()*8+4,
+            speed: Math.random()*3+2,
+            color: `hsl(${Math.random()*360},100%,60%)`,
+            tilt: Math.random()*10-5
+        });
+    }
+}
+
+function drawConfetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+        ctx.fill();
+
+        p.y += p.speed;
+        p.x += Math.sin(p.y*0.01);
+
+        if(p.y > canvas.height){
+            p.y = -20;
+            p.x = Math.random()*canvas.width;
+        }
+    });
+
+    requestAnimationFrame(drawConfetti);
+}
+
+function celebrate(){
+    particles = [];
+    createConfetti();
+}
+
+createConfetti();
+drawConfetti();
+
+window.addEventListener("resize",()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
